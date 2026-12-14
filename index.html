@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fandaharam-potoana isan-kerinandro</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1F3A5F">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fandaharam-potoana">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Crimson+Text:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1F3A5F;--navy2:#2A4A75;--gold:#C9A24B;--ink:#22303F;--mute:#6B7683;--line:#D5DBE3;--bg:#F4F6F9;--card:#fff;
+--asa:#2E6FA3;--fan:#2E8B57;--fiv:#7B4FA0;--pre:#D98E04;--ian:#0F8B8D;--fam:#D6455D;--fit:#8A94A0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Fira Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.4}
+header{background:var(--navy);color:#fff;padding:20px 24px 16px;border-bottom:3px solid var(--gold);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
+h1{margin:0;font-size:1.5rem;font-weight:700;letter-spacing:.01em}
+header p{margin:4px 0 0;color:#C8D3E2;font-size:.9rem}
+.who{text-align:right;font-size:.9rem;color:#C8D3E2}.who b{color:var(--gold);font-size:1rem}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+.verse{text-align:center;margin:6px 0 16px;font-family:"Crimson Text",Georgia,serif;font-style:italic;font-size:1.35rem;color:var(--navy)}
+.verse span{color:var(--gold);font-size:1.1rem;margin-left:10px;font-weight:600}
+.routine{background:#FBF4E0;border-radius:8px;padding:9px 14px;display:flex;flex-wrap:wrap;gap:6px 26px;font-size:.88rem;margin-bottom:14px;align-items:center}
+.routine strong{color:#8A6A1E}.routine b{color:var(--navy);margin-right:5px}
+.grid{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.row{display:grid;grid-template-columns:104px repeat(3,1fr)}
+.row>div{padding:9px 10px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);min-height:56px}
+.row>div:first-child{border-left:0}
+.head>div{background:var(--navy);color:#fff;min-height:0;font-weight:600;font-size:.88rem;border-color:var(--navy2);display:flex;justify-content:space-between}
+.head small{color:#C8D3E2;font-weight:400}
+.day{background:var(--navy2);color:#fff;font-weight:700;display:flex;align-items:center}
+.day.we{background:#8A6A1E}
+.row:nth-child(even):not(.head)>div:not(.day){background:var(--bg)}
+.item{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:3px 4px;margin:0 0 3px -4px;border-radius:5px;font:inherit;font-size:.85rem;font-weight:500;color:var(--ink);cursor:pointer;text-align:left}
+.item:hover,.item:focus-visible{background:rgba(31,58,95,.09);outline:none}
+.pill{flex:none;min-width:70px;text-align:center;color:#fff;font-size:.72rem;font-weight:700;padding:2px 6px;border-radius:5px}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;margin:0 8px 0 1px}
+.add{background:none;border:1px dashed transparent;color:var(--mute);font:inherit;font-size:.78rem;border-radius:5px;padding:1px 6px;cursor:pointer;opacity:.45}
+.cell:hover .add,.add:focus-visible{opacity:1;border-color:var(--line)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:8px;padding:10px 12px}
+.stat b{display:block;font-size:1.35rem;color:var(--c);line-height:1.1}
+.stat span{font-size:.82rem;font-weight:600}.stat small{display:block;color:var(--mute);font-size:.75rem}
+.bar{height:6px;background:#E6EAF0;border-radius:3px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin:16px 0 4px;font-size:.82rem}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.bar-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin:0 0 12px}
+button.btn{font:inherit;font-size:.88rem;font-weight:600;padding:7px 14px;border-radius:7px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+button.btn.pri{background:var(--navy);color:#fff}
+button.btn.dng{border-color:var(--fam);color:var(--fam)}
+button.btn:focus-visible,.add:focus-visible,.item:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+dialog{border:0;border-radius:10px;padding:0;width:min(460px,94vw);box-shadow:0 12px 40px rgba(20,30,50,.3)}
+dialog::backdrop{background:rgba(20,30,50,.5)}
+form{padding:20px}form h2{margin:0 0 14px;font-size:1.15rem;color:var(--navy)}
+label{display:block;font-size:.82rem;font-weight:600;margin:10px 0 3px}
+input,select,textarea{width:100%;font:inherit;font-size:.92rem;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.hint{font-size:.76rem;color:var(--mute);margin-top:3px}
+@media(max-width:760px){
+.row{grid-template-columns:1fr}.head{display:none}
+.row>div{border-left:0;min-height:0}.cell::before{content:attr(data-p);display:block;font-size:.72rem;font-weight:600;color:var(--mute);margin-bottom:3px}
+.day{padding:8px 12px}.who{text-align:left}}
+@media print{@page{size:A4 landscape;margin:8mm}body{background:#fff;font-size:11px}.bar-actions,.add,#install{display:none!important}
+header{padding:10px 16px}h1{font-size:1.2rem}.verse{margin:4px 0 8px;font-size:1.1rem}.row>div{padding:4px 8px;min-height:0}
+.stats{margin-top:8px}main{padding:6px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1 id="hTitle"></h1><p id="hSub"></p></div>
+ <div class="who"><b id="hName"></b><div id="hGoal"></div></div>
+</header>
+<main>
+ <div class="routine" id="install" hidden style="justify-content:space-between"><span><strong>Apps ao amin'ny finday</strong> Apetraho ao amin'ny efijery fandraisana mba hahafahana mampiasa azy na tsy misy internet.</span><button class="btn pri" id="bInstall" type="button">Apetraho</button></div>
+ <div class="bar-actions">
+  <button class="btn" id="bSet">Fanovana ankapobeny</button>
+  <button class="btn" id="bPrint">Alefa impression</button>
+ </div>
+ <div class="verse" id="verse"></div>
+ <div class="routine" id="routine"></div>
+ <div class="grid" id="grid" role="table"></div>
+ <div class="stats" id="stats"></div>
+ <div class="legend" id="legend"></div>
+</main>
+
+<dialog id="dItem"><form method="dialog" id="fItem">
+ <h2 id="itemH">Fotoana vaovao</h2>
+ <div class="two"><div><label for="iDay">Andro</label><select id="iDay"></select></div><div><label for="iPer">Fotoana</label><select id="iPer"></select></div></div>
+ <label for="iTime">Ora</label><input id="iTime" placeholder="ohatra: 08:00–12:00 na 20 min">
+ <div class="hint">Ampiasao ny endrika 08:00–12:00 na 20 min mba hikajiana ny ora.</div>
+ <label for="iLab">Asa</label><input id="iLab" required placeholder="ohatra: Fanompoana">
+ <label for="iCat">Karazana</label><select id="iCat"></select>
+ <div class="acts"><button type="button" class="btn dng" id="iDel">Fafao</button><button type="button" class="btn" id="iCancel">Aoka ihany</button><button class="btn pri" value="ok">Tehirizo</button></div>
+</form></dialog>
+
+<dialog id="dSet"><form method="dialog" id="fSet">
+ <h2>Fanovana ankapobeny</h2>
+ <label for="sName">Anaranao</label><input id="sName">
+ <label for="sTitle">Lohateny</label><input id="sTitle">
+ <label for="sSub">Andalana kely eo ambanin'ny lohateny</label><input id="sSub">
+ <label for="sVerse">Andininy</label><input id="sVerse">
+ <div class="two"><div><label for="sRef">Fanondroana</label><input id="sRef"></div><div><label for="sGoal">Tanjona isam-bolana (ora)</label><input id="sGoal" type="number" min="0"></div></div>
+ <label for="sRout">Fanao isan'andro (andalana iray = ora + asa)</label><textarea id="sRout" rows="5"></textarea>
+ <div class="acts" style="justify-content:space-between">
+  <div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn" id="sExp">Ampidirina ho rakitra</button><button type="button" class="btn" id="sImp">Alaina ny rakitra</button></div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn dng" id="sReset">Avereno ny voalohany</button><button type="button" class="btn" id="sCancel">Aoka ihany</button><button class="btn pri" value="ok">Tehirizo</button></div>
+ </div>
+ <input type="file" id="sFile" accept=".json" hidden>
+</form></dialog>
+
+<script>
+const DAYS=["Alatsinainy","Talata","Alarobia","Alakamisy","Zoma","Asabotsy","Alahady"];
+const PERS=[["Maraina","05:00 – 12:00"],["Atoandro","12:00 – 17:00"],["Hariva","17:00 – 21:00"]];
+const CATS={asa:["Asa","--asa"],fan:["Fanompoana","--fan"],fiv:["Fivoriana","--fiv"],pre:["Fanomanana","--pre"],ian:["Fianarana samirery","--ian"],fam:["Fianakaviana","--fam"],fit:["Fitsaharana","--fit"]};
+const KEY="fandaharam-potoana-v1";
+const I=(d,p,t,l,k)=>({d,p,t,l,k});
+const DEF={name:"Fitia",title:"Fandaharam-potoana isan-kerinandro",sub:"Asa, fanompoana, fivoriana, fianarana ary fianakaviana",
+verse:"Ka ampiasao tsara ny fotoananareo, fa ratsy izao andro izao.",ref:"Efesianina 5:16",goal:50,
+rout:"05:00 Mifoha\n05:30 Teny dinihina\n05:45 Baiboly\n21:00 Matory",
+items:[
+I(0,0,"08:00–12:00","Asa","asa"),I(0,1,"14:00–16:30","Asa","asa"),I(0,2,"19:00–20:00","Fianarana samirery","ian"),
+I(1,0,"08:00–12:00","Asa","asa"),I(1,1,"14:00–16:30","Asa","asa"),I(1,2,"19:00–19:30","Fanomanana fivoriana · Alakamisy","pre"),I(1,2,"19:30–20:00","Fianarana samirery","ian"),
+I(2,0,"08:00–12:00","Asa","asa"),I(2,1,"12:15–13:00","Fanomanana fanompoana","pre"),I(2,1,"14:00–16:00","Fanompoana","fan"),I(2,2,"19:00–20:00","Fotoam-pivavahana fianakaviana","fam"),
+I(3,0,"08:00–12:00","Asa","asa"),I(3,1,"13:00–14:00","Fanomanana fivoriana","pre"),I(3,1,"14:00","Fivoriana","fiv"),I(3,2,"20–30 min","Fanomanana fanompoana · Zoma","pre"),
+I(4,0,"08:30–12:00","Fanompoana","fan"),I(4,1,"14:00–16:00","Fanompoana","fan"),I(4,2,"20 min","Fanomanana fanompoana · Asabotsy","pre"),I(4,2,"","Fitsaharana","fit"),
+I(5,0,"08:30–12:00","Fanompoana","fan"),I(5,1,"14:00–16:00","Fanompoana","fan"),I(5,2,"19:00–19:45","Fanomanana fivoriana · Alahady","pre"),I(5,2,"20 min","Fanomanana fanompoana · Alahady","pre"),
+I(6,0,"09:00–12:00","Fivoriana","fiv"),I(6,1,"14:00–16:00","Fanompoana","fan"),I(6,2,"","Malalaka · Fitsaharana","fit"),I(6,2,"10 min","Fanomanana ny herinandro vaovao","pre")]};
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
+if(!S||!Array.isArray(S.items))S=JSON.parse(JSON.stringify(DEF));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const col=k=>`var(${(CATS[k]||CATS.asa)[1]})`;
+function mins(t){let m=t.match(/(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/);
+ if(m)return(+m[3]*60+ +m[4])-(+m[1]*60+ +m[2]);
+ m=t.match(/(\d+)(?:\s*[–-]\s*(\d+))?\s*min/);if(m)return m[2]?(+m[1]+ +m[2])/2:+m[1];return 0}
+const fmt=m=>{const h=Math.floor(m/60),r=Math.round(m%60);return h?(r?`${h} ora ${r}`:`${h} ora`):`${r} min`};
+const startOf=t=>{const m=t.match(/(\d{1,2}):(\d{2})/);return m?+m[1]*60+ +m[2]:9999};
+let edit=null;
+function render(){
+ $("hTitle").textContent=S.title;$("hSub").textContent=S.sub;$("hName").textContent=S.name;
+ $("hGoal").textContent=`Fanompoana: tanjona ${S.goal} ora isam-bolana`;
+ document.title=S.title;
+ const v=$("verse");v.textContent="“"+S.verse+"”";v.append(el("span","",S.ref));
+ const r=$("routine");r.replaceChildren(el("strong","","Isan'andro"));
+ S.rout.split("\n").filter(x=>x.trim()).forEach(l=>{const m=l.trim().match(/^(\S+)\s+(.*)$/),s=el("span");
+  if(m){s.append(el("b","",m[1]),m[2])}else s.textContent=l;r.append(s)});
+ const g=$("grid");g.replaceChildren();
+ const h=el("div","row head");h.append(el("div","","Andro"));
+ PERS.forEach(p=>{const d=el("div","",p[0]);d.append(el("small","",p[1]));h.append(d)});g.append(h);
+ DAYS.forEach((dn,di)=>{const row=el("div","row");row.append(el("div","day"+(di>4?" we":""),dn));
+  PERS.forEach((p,pi)=>{const c=el("div","cell");c.dataset.p=p[0];
+   S.items.map((it,ix)=>({it,ix})).filter(o=>o.it.d===di&&o.it.p===pi).sort((a,b)=>startOf(a.it.t)-startOf(b.it.t)).forEach(({it,ix})=>{
+    const b=el("button","item");b.type="button";b.title="Tsindrio mba hanova";
+    if(it.t){const pl=el("span","pill",it.t);pl.style.background=col(it.k);b.append(pl)}
+    else{const d=el("span","dot");d.style.background=col(it.k);b.append(d)}
+    b.append(el("span","",it.l));b.onclick=()=>openItem(ix);c.append(b)});
+   const a=el("button","add","+ Ampio");a.type="button";a.onclick=()=>openItem(null,di,pi);c.append(a);row.append(c)});
+  g.append(row)});
+ const tot={};S.items.forEach(i=>tot[i.k]=(tot[i.k]||0)+mins(i.t));
+ const st=$("stats");st.replaceChildren();
+ Object.keys(CATS).filter(k=>k!=="fit"&&tot[k]>0).forEach(k=>{
+  const s=el("div","stat");s.style.setProperty("--c",col(k));
+  s.append(el("b","",fmt(tot[k])),el("span","",CATS[k][0]));
+  if(k==="fan"){const mo=tot[k]*4/60;s.append(el("small","",`${Math.round(mo*10)/10} ora isam-bolana (4 herinandro) · tanjona ${S.goal}`));
+   const b=el("div","bar"),i=el("i");i.style.width=Math.min(100,mo/S.goal*100)+"%";b.append(i);s.append(b)}
+  else s.append(el("small","","isan-kerinandro"));
+  st.append(s)});
+ const lg=$("legend");lg.replaceChildren();
+ Object.entries(CATS).forEach(([k,v])=>{const s=el("span");const i=el("i");i.style.background=col(k);s.append(i,v[0]);lg.append(s)});
+}
+function openItem(ix,d=0,p=0){
+ edit=ix;const it=ix!=null?S.items[ix]:{d,p,t:"",l:"",k:"asa"};
+ $("itemH").textContent=ix!=null?"Hanova ny fotoana":"Fotoana vaovao";
+ $("iDay").value=it.d;$("iPer").value=it.p;$("iTime").value=it.t;$("iLab").value=it.l;$("iCat").value=it.k;
+ $("iDel").style.display=ix!=null?"":"none";$("dItem").showModal();$("iLab").focus()}
+DAYS.forEach((d,i)=>$("iDay").append(new Option(d,i)));
+PERS.forEach((p,i)=>$("iPer").append(new Option(p[0],i)));
+Object.entries(CATS).forEach(([k,v])=>$("iCat").append(new Option(v[0],k)));
+$("fItem").onsubmit=()=>{const it={d:+$("iDay").value,p:+$("iPer").value,t:$("iTime").value.trim(),l:$("iLab").value.trim(),k:$("iCat").value};
+ if(!it.l)return;if(edit!=null)S.items[edit]=it;else S.items.push(it);save();render()};
+$("iCancel").onclick=()=>$("dItem").close();
+$("iDel").onclick=()=>{if(edit!=null&&confirm("Fafana tokoa ve ity fotoana ity?")){S.items.splice(edit,1);save();render();$("dItem").close()}};
+$("bSet").onclick=()=>{["Name","Title","Sub","Verse","Ref","Goal","Rout"].forEach(f=>$("s"+f).value=S[f.toLowerCase()]);$("dSet").showModal()};
+$("fSet").onsubmit=()=>{["Name","Title","Sub","Verse","Ref","Rout"].forEach(f=>S[f.toLowerCase()]=$("s"+f).value);S.goal=+$("sGoal").value||0;save();render()};
+$("sCancel").onclick=()=>$("dSet").close();
+$("sReset").onclick=()=>{if(confirm("Averina ny fandaharam-potoana voalohany? Ho very ny fanovanao rehetra.")){S=JSON.parse(JSON.stringify(DEF));save();render();$("dSet").close()}};
+$("sExp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));a.download="fandaharam-potoana.json";a.click()};
+$("sImp").onclick=()=>$("sFile").click();
+$("sFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.items))throw 0;S=d;save();render();$("dSet").close()}catch(x){alert("Tsy mety ny rakitra. Ampiasao rakitra JSON nalaina avy amin'ity pejy ity.")}};r.readAsText(f)};
+$("bPrint").onclick=()=>window.print();
+render();
+// PWA
+let dp=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("install").hidden=false});
+$("bInstall").onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;$("install").hidden=true};
+window.addEventListener("appinstalled",()=>{$("install").hidden=true});
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
+ window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+</script>
+</body>
+</html>
