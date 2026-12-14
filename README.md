@@ -18,3 +18,6 @@ Rehefa napetraka ao amin'ny Vercel (HTTPS) ny pejy:
 - **Android (Chrome):** misokatra ny pejy, tsindrio ny bokotra **Apetraho** eo an-tampony (na menu ⋮ → *Install app* / *Add to Home screen*).
 - **iPhone (Safari):** tsindrio ny bokotra **Share** → **Add to Home Screen**.
 Mandeha tsy misy internet ihany koa aorian'ny fanokafana voalohany. Raha manova ny `index.html` ianao, mamoròna `CACHE` vaovao ao amin'ny `sw.js` (ohatra `fandaharam-v2`) mba hitondra ny fanavaozana.
+
+## Olona maromaro amin'ny application iray
+Ao ambony ao amin'ny pejy dia misy ny lisitry ny olona sy ny bokotra **+ Olona vaovao**. Samy manana ny fandaharam-potoany ny olona tsirairay, ao amin'ny finday iray ihany. Ny fandaharam-potoana efa nisy talohan'izay dia lasa olona voalohany ho azy. Ao amin'ny **Fanovana ankapobeny** no misy ny **Fafao ity olona ity**.
